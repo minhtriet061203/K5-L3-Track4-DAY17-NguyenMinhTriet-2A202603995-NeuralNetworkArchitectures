@@ -8,8 +8,10 @@ def attention(q, k, v):
     """Scaled dot-product attention.
     q, k, v: (batch, heads, tokens, d_head). Returns (batch, heads, tokens, d_head).
     """
-    # TODO-A (attention): write your code here (see README).
-    raise NotImplementedError("TODO-A (attention)")
+    d = q.shape[-1]
+    scores = q @ k.transpose(-2, -1) / math.sqrt(d)    # (B, h, T, T): mỗi token "hỏi" mọi token khác
+    weights = torch.softmax(scores, dim=-1)            # mỗi hàng là trọng số, cộng lại = 1
+    return weights @ v                                 # trung bình có trọng số của V
 
 
 class SelfAttention(nn.Module):
